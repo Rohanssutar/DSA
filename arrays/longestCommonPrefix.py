@@ -23,4 +23,3 @@ def longestCommonPrefix(strs: list[str]) -> str:
 
     # Return the longest set of prefix
     return prefix
-

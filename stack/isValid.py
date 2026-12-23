@@ -8,22 +8,20 @@
 # Return true if s is a valid string, and false otherwise.
 
 class Solution:
-    def isValid(self, s: str) -> bool:
+    def longestValidParentheses(self, s: str) -> int:
         stack = []
-        map_parentheses = {')' : '(', ']' : '[', '}' : '{'}
+        map_parentheses = {')' : '('}
 
         for p in s:
             if p in map_parentheses:
                 if stack and stack[-1] == map_parentheses[p]:
                     stack.pop()
-                else:
-                    return False
             else:
                 stack.append(p)
                 
-        return True if not stack else False
+        return False if stack else True
 
 if __name__ == "__main__":
     obj = Solution()
-    s = "([{}])"
-    print(obj.isValid(s))
+    s = "(()()())"
+    print(obj.longestValidParentheses(s))

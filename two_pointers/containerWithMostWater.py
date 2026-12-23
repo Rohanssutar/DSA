@@ -4,7 +4,10 @@ class Solution:
         left, right = 0, len(height) - 1
 
         while left < right:
-            res = max(res, (right - left) * min(height[left], height[right]))
+            width = right - left
+            heights = min(height[left], height[right])
+            area = width * heights
+            res = max(res, area)
             if height[left] < height[right]:
                 left += 1
             else:

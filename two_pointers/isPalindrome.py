@@ -11,7 +11,7 @@ def is_Palindrome(s: str) -> bool:
             new_str += char.lower()
     return new_str == new_str[::-1]
 
-if __name__ == "__main__":
+if __name__ == "__main__": 
     s = "Was it a car or a cat I saw?"
     print(is_Palindrome(s))
 
