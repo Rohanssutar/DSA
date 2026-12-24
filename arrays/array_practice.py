@@ -182,23 +182,23 @@ print(f"Missing Num: {expected_sum - actual_sum}")
 
 
 # 14. Find Duplicate
-# arr = [1,3,4,2,2]
+arr = [1,3,4,2,2]
 
-# slow = fast = arr[0]
+slow = fast = arr[0]
 
-# while True:
-#     slow = arr[slow]
-#     fast = arr[arr[fast]]
-#     if slow == fast:
-#         break
+while True:
+    slow = arr[slow]
+    fast = arr[arr[fast]]
+    if slow == fast:
+        break
 
-# slow2 = arr[0]
-# while True:
-#     slow = arr[slow]
-#     slow2 = arr[slow]
-#     if slow2 == slow:
-#         break
-# print(f"{slow2}")
+slow2 = arr[0]
+while True:
+    slow = arr[slow]
+    slow2 = arr[slow]
+    if slow2 == slow:
+        break
+print(f"{slow2}")
 
 
 # 15. Move negatives to left
@@ -363,11 +363,9 @@ while m < len(arr1) and n < len(arr2):
     else:
         res.append(arr2[n])
         n += 1
-
 while m < len(arr1):
     res.append(arr1[m])
     m += 1
-
 while n < len(arr2):
     res.append(arr2[n])
     n += 1
@@ -391,12 +389,6 @@ print(arr[:left])
 arr1 = [1, 2, 2, 3, 4]
 arr2 = [2, 2, 4, 6]
 res = [] 
-
-# for num in arr1:
-#     if num in arr2:
-#         res.append(num)
-
-# print(res)
 
 i, j = 0, 0
 
@@ -624,7 +616,6 @@ print(expected_sum - actual_sum)
 # 37. Maximum Subarray Average
 nums = [1,12,-5,-6,50,3]
 k = 4
-
 n = len(nums)
 curr_sum = 0
 
@@ -646,8 +637,8 @@ for num in range(k, n):
 print(max_avg)
 
 
+# 38. Best Time to Buy and Sell Stock
 prices = [7,6,5,4,3,2,1]
-
 n = len(prices)
 max_profit = 0
 left = 0
@@ -662,6 +653,7 @@ for right in range(1, n):
 print(max_profit)
 
 
+# 39. Longest Consecutive Sequences
 def longestConsecutive(nums) -> int:
         numSet = set(nums)
         longest = 0
@@ -677,10 +669,9 @@ def longestConsecutive(nums) -> int:
 nums = [2,20,4,10,3,4,5]
 print(longestConsecutive(nums))
 
-
+# 40. Subarray Sum Equals K
 nums = [1, 2, 3, -2, 5]
 k = 5
-
 res = 0
 curr_Sum = 0
 prefix_index = {0: -1}
@@ -697,7 +688,7 @@ for i in range(len(nums)):
 
 print("result", res)
 
-
+# 41. Subarray Sum Divisible by K
 nums = [4, 5, 0, -2, -3, 1]
 k = 5
 
@@ -710,11 +701,10 @@ for i in range(len(nums)):
     rem = curr_sum % k
     res += prefix_sum.get(rem, 0)
     prefix_sum[rem] = 1 + prefix_sum.get(rem, 0)
-    
 
 print("Result:", res)
 
-
+# 42. Best Time to Buy and Sell Stock II
 prices = [10,1,5,6,7,1]
 max_profit = 0
 left = 0
